@@ -1,0 +1,41 @@
+[gd_scene load_steps=5 format=3 uid="uid://dkx2r6aic8xlm"]
+
+[ext_resource type="Script" uid="uid://x71fw4yna1lh" path="res://scenes/rotating_saw.gd" id="1_1uyux"]
+[ext_resource type="Texture2D" uid="uid://pjmnmwiil5mt" path="res://assets/monochrome_tilemap_transparent_packed.png" id="1_nskrg"]
+[ext_resource type="PackedScene" uid="uid://d3ajmdnb5v1uk" path="res://scenes/saw.tscn" id="2_1uyux"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_c3bhu"]
+atlas = ExtResource("1_nskrg")
+region = Rect2(64, 0, 16, 16)
+
+[node name="RotatingSaw" type="Node2D"]
+script = ExtResource("1_1uyux")
+
+[node name="Chain" type="Node2D" parent="."]
+scale = Vector2(3, 3)
+
+[node name="Sprite2D" type="Sprite2D" parent="Chain"]
+position = Vector2(0, -8)
+texture = SubResource("AtlasTexture_c3bhu")
+
+[node name="Sprite2D2" type="Sprite2D" parent="Chain"]
+position = Vector2(0, -24)
+rotation = -3.1415925
+texture = SubResource("AtlasTexture_c3bhu")
+
+[node name="Sprite2D3" type="Sprite2D" parent="Chain"]
+position = Vector2(0, 24)
+texture = SubResource("AtlasTexture_c3bhu")
+
+[node name="Sprite2D4" type="Sprite2D" parent="Chain"]
+position = Vector2(0, 8)
+rotation = -3.1415925
+texture = SubResource("AtlasTexture_c3bhu")
+
+[node name="Saw" parent="." instance=ExtResource("2_1uyux")]
+position = Vector2(0, -97)
+scale = Vector2(3, 3)
+
+[node name="Saw2" parent="." instance=ExtResource("2_1uyux")]
+position = Vector2(0, 98)
+scale = Vector2(3, 3)
